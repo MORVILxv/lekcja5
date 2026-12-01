@@ -21,6 +21,7 @@ function CharacterForm() {
         description: '',
         public: false
     });
+    const [isPublic, setIsPublic] = useState(false);
     const [errors, setErrors] = useState({});
 
     const handleChange = (event: { target: { name: string; value: string } }) => {
@@ -137,8 +138,8 @@ function CharacterForm() {
                         type="checkbox"
                         id="public"
                         name="public"
-                        checked={characterData.public}
-                        onChange={handleChange}
+                        checked={isPublic}
+                        onChange={(event) => setIsPublic(event.target.checked)}
                     />
                 </div>
                 <button type="submit">Stwórz postać</button>
